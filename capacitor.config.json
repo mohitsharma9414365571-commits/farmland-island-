@@ -1,0 +1,9 @@
+{
+  "appId": "com.farmland.islandgame",
+  "appName": "Farm Land Island",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  }
+}

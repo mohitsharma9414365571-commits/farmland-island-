@@ -27,6 +27,12 @@ jobs:
         run: |
           npm install
           npx cap add android
+          for p in farmland-logo.png Farmland.png assets/icon.png; do
+            if [ -f "$p" ]; then
+              cp -f "$p" www/farmland-logo.png
+              break
+            fi
+          done
           npx cap sync android
 
       - name: Apply custom app launcher icon if provided
@@ -53,7 +59,6 @@ jobs:
               return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
 
           if src:
-              print("Found custom icon file:", src)
               with open(src, "rb") as f:
                   header = f.read(8)
               is_png = (header == b"\x89PNG\r\n\x1a\n")
@@ -67,9 +72,6 @@ jobs:
                       else:
                           with open(dst, "wb") as out_f:
                               out_f.write(make_solid_png(96, 96, 25, 230, 25))
-              print("Launcher icon step completed cleanly.")
-          else:
-              print("No custom logo file found, keeping default Capacitor icon.")
           EOF
 
       - name: Build Debug APK

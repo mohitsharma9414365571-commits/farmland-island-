@@ -29,6 +29,34 @@ jobs:
           npx cap add android
           npx cap sync android
 
+      - name: Apply custom app launcher icon if provided
+        run: |
+          python3 -c '
+          from PIL import Image
+          import os
+
+          candidates = ["farmland-logo.png", "Farmland.png", "assets/icon.png"]
+          src = next((p for p in candidates if os.path.exists(p)), None)
+          if src:
+              im = Image.open(src).convert("RGBA")
+              sizes = {
+                  "mipmap-mdpi": 48,
+                  "mipmap-hdpi": 72,
+                  "mipmap-xhdpi": 96,
+                  "mipmap-xxhdpi": 144,
+                  "mipmap-xxxhdpi": 192
+              }
+              for folder, sz in sizes.items():
+                  out_dir = os.path.join("android/app/src/main/res", folder)
+                  os.makedirs(out_dir, exist_ok=True)
+                  resized = im.resize((sz, sz), Image.Resampling.LANCZOS)
+                  for name in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
+                      resized.save(os.path.join(out_dir, name), "PNG")
+              print("Applied icon from:", src)
+          else:
+              print("No custom logo file found, keeping default Capacitor icon.")
+          '
+
       - name: Build Debug APK
         run: |
           cd android

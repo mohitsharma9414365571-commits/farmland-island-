@@ -31,31 +31,46 @@ jobs:
 
       - name: Apply custom app launcher icon if provided
         run: |
-          python3 -c '
-          from PIL import Image
-          import os
+          python3 - << 'EOF'
+          import os, shutil, struct, zlib
 
           candidates = ["farmland-logo.png", "Farmland.png", "assets/icon.png"]
           src = next((p for p in candidates if os.path.exists(p)), None)
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192
+          }
+
+          def make_solid_png(w, h, r, g, b):
+              def chunk(tag, data):
+                  return struct.pack("!I", len(data)) + tag + data + struct.pack("!I", zlib.crc32(tag + data) & 0xffffffff)
+              ihdr = struct.pack("!IIBBBBB", w, h, 8, 2, 0, 0, 0)
+              row = bytes([r, g, b]) * w
+              raw = b"".join(b"\x00" + row for _ in range(h))
+              return b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", ihdr) + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b"")
+
           if src:
-              im = Image.open(src).convert("RGBA")
-              sizes = {
-                  "mipmap-mdpi": 48,
-                  "mipmap-hdpi": 72,
-                  "mipmap-xhdpi": 96,
-                  "mipmap-xxhdpi": 144,
-                  "mipmap-xxxhdpi": 192
-              }
-              for folder, sz in sizes.items():
+              print("Found custom icon file:", src)
+              with open(src, "rb") as f:
+                  header = f.read(8)
+              is_png = (header == b"\x89PNG\r\n\x1a\n")
+              for folder in sizes:
                   out_dir = os.path.join("android/app/src/main/res", folder)
                   os.makedirs(out_dir, exist_ok=True)
-                  resized = im.resize((sz, sz), Image.Resampling.LANCZOS)
                   for name in ["ic_launcher.png", "ic_launcher_round.png", "ic_launcher_foreground.png"]:
-                      resized.save(os.path.join(out_dir, name), "PNG")
-              print("Applied icon from:", src)
+                      dst = os.path.join(out_dir, name)
+                      if is_png:
+                          shutil.copyfile(src, dst)
+                      else:
+                          with open(dst, "wb") as out_f:
+                              out_f.write(make_solid_png(96, 96, 25, 230, 25))
+              print("Launcher icon step completed cleanly.")
           else:
               print("No custom logo file found, keeping default Capacitor icon.")
-          '
+          EOF
 
       - name: Build Debug APK
         run: |

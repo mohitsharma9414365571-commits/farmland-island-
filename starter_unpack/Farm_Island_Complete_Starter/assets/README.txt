@@ -1,0 +1,1 @@
+Put app icon/logo source assets here. The in-game loading screen intentionally uses a separate 🌱 illustration and does not display the app logo.

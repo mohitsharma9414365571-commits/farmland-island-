@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <meta name="theme-color" content="#0c9ed5" />
+  <meta name="description" content="Build your dream farm across 20 beautiful islands in Farm Island." />
+  <title>Farm Island</title>
+</head>
+<body>
+  <main id="game-root">
+    <div id="scene"></div>
+
+    <div class="loading-screen" id="loading-screen">
+      <div class="loading-card">
+        <div class="loading-mark">🌱</div>
+        <div class="brand-kicker">YOUR ADVENTURE BEGINS</div>
+        <h1>Farm Island</h1>
+        <p id="loading-message">Preparing your island...</p>
+        <div class="loading-line"><i id="loading-progress"></i></div>
+        <small>GROW • BUILD • EXPLORE</small>
+      </div>
+    </div>
+
+    <div class="portrait-warning" id="portrait-warning">
+      <div>📱</div><h2>Rotate your device</h2><p>Farm Island is designed for landscape mode.</p>
+    </div>
+
+    <header class="top-hud">
+      <div class="wallet">
+        <div class="wallet-pill coin"><span>🪙</span><b id="coins">53</b></div>
+        <div class="wallet-pill gem"><span>💎</span><b id="gems">30</b></div>
+        <div class="wallet-pill crop"><span>🌾</span><b id="harvest-count">0</b></div>
+      </div>
+      <div class="progress-card">
+        <div class="progress-top"><b id="level-label">LEVEL 1</b><span id="xp-label">0 / 1,000 XP</span></div>
+        <div class="xp-track"><i id="xp-fill"></i></div>
+      </div>
+      <div class="world-chip"><small>EXPLORING</small><b id="world-label">WORLD 01 · GREEN MEADOW</b></div>
+    </header>
+
+    <nav class="left-tools">
+      <button class="tool-button" id="shop-button"><span>🧰</span><small>SHOP</small></button>
+      <button class="tool-button" id="map-button"><span>🗺️</span><small>WORLDS</small></button>
+      <button class="tool-button" id="guide-button"><span>📖</span><small>GUIDE</small></button>
+    </nav>
+
+    <div class="objective-card">
+      <small>ISLAND MISSION</small>
+      <b id="mission-label">Harvest 12 crops</b>
+      <div class="mission-track"><i id="mission-fill"></i></div>
+      <span id="mission-count">0 / 12</span>
+    </div>
+
+    <div class="joystick" id="joystick"><div class="joystick-ring"></div><div class="stick" id="stick"></div></div>
+
+    <div class="action-buttons">
+      <button class="action-button secondary" id="plant-button"><span>🌱</span><b>PLANT</b></button>
+      <button class="action-button primary" id="harvest-button"><span>🌽</span><b>HARVEST</b></button>
+      <button class="action-button secondary" id="upgrade-button"><span>⬆️</span><b>UPGRADE</b></button>
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <section class="modal hidden" id="modal">
+      <div class="panel">
+        <button class="close-button" id="modal-close">✕</button>
+        <div id="modal-content"></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

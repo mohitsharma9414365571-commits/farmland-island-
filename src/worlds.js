@@ -1,0 +1,22 @@
+export const WORLDS = [
+  {name:'Green Meadow', biome:'Meadow', grass:0x35c94b, water:0x079bd5, accent:0xffc928, sky:0x83dcff, crop:'Corn', cropEmoji:'🌽', tree:0x259b48, ground:0x9a6338, building:0xe84d42, reward:100},
+  {name:'Sunny Orchard', biome:'Orchard', grass:0x8bdc45, water:0x12a9d5, accent:0xff8a24, sky:0xa8e8ff, crop:'Apples', cropEmoji:'🍎', tree:0x269c45, ground:0x9d6338, building:0xe66c32, reward:120},
+  {name:'Desert Oasis', biome:'Desert', grass:0xcda64c, water:0x087fb8, accent:0xf0d45b, sky:0xffd18a, crop:'Cactus Fruit', cropEmoji:'🌵', tree:0x548b46, ground:0xb77b38, building:0xd66a32, reward:140},
+  {name:'Snowy Valley', biome:'Snow', grass:0xe6f4fa, water:0x4c9ed0, accent:0x9ad9f5, sky:0xc9efff, crop:'Ice Berries', cropEmoji:'🫐', tree:0x477e68, ground:0x9db8c7, building:0x6e9cc8, reward:160},
+  {name:'Candy Fields', biome:'Candy', grass:0xf18bc4, water:0x5fc9ed, accent:0xffdf69, sky:0xffc5e6, crop:'Candy Blooms', cropEmoji:'🍬', tree:0x36ae78, ground:0xd78bb1, building:0x9b68d8, reward:180},
+  {name:'Autumn Farm', biome:'Autumn', grass:0xb96b36, water:0x287da9, accent:0xf2a12b, sky:0xffbd82, crop:'Pumpkins', cropEmoji:'🎃', tree:0xb34c28, ground:0x8c5738, building:0xa8432d, reward:200},
+  {name:'Tropical Bay', biome:'Tropical', grass:0x13c99c, water:0x0789c8, accent:0xff725e, sky:0x91eaff, crop:'Pineapples', cropEmoji:'🍍', tree:0x118b5b, ground:0xa66c3c, building:0xf1a23c, reward:220},
+  {name:'Misty Highlands', biome:'Highlands', grass:0x8ab99b, water:0x4a9ac2, accent:0xe6d4a2, sky:0xb7d6df, crop:'Mushrooms', cropEmoji:'🍄', tree:0x527b68, ground:0x8c7454, building:0x8b7564, reward:240},
+  {name:'Flower Kingdom', biome:'Flower', grass:0x70d96d, water:0x289bd0, accent:0xf4a6d5, sky:0xc3f2ff, crop:'Flowers', cropEmoji:'🌷', tree:0x259c59, ground:0x9a7048, building:0xe18bb6, reward:260},
+  {name:'Golden Savanna', biome:'Savanna', grass:0xd7bc43, water:0x1c8fc0, accent:0xffe06a, sky:0xffd79a, crop:'Golden Wheat', cropEmoji:'🌾', tree:0x8e7932, ground:0x9b7542, building:0xb96c35, reward:280},
+  {name:'Mushroom Woods', biome:'Forest', grass:0x568b43, water:0x176c9d, accent:0xd990d9, sky:0x9ccbb0, crop:'Magic Mushrooms', cropEmoji:'🍄', tree:0x226d43, ground:0x76523a, building:0x9b6b4b, reward:300},
+  {name:'Crystal Coast', biome:'Crystal', grass:0x35cbd4, water:0x075da8, accent:0x9bf6ff, sky:0x9be9ff, crop:'Crystal Fruit', cropEmoji:'💎', tree:0x258d83, ground:0x8babb3, building:0x5e9fbd, reward:320},
+  {name:'Volcano Ranch', biome:'Volcano', grass:0x9d4b32, water:0x234c85, accent:0xff762d, sky:0xe99a70, crop:'Fire Peppers', cropEmoji:'🌶️', tree:0x536a38, ground:0x694237, building:0x8d4938, reward:340},
+  {name:'Moonlight Garden', biome:'Moon', grass:0x293c82, water:0x111e54, accent:0xa68aff, sky:0x252b68, crop:'Moon Flowers', cropEmoji:'🌙', tree:0x46578f, ground:0x4b4a79, building:0x7773b9, reward:360},
+  {name:'Bamboo Forest', biome:'Bamboo', grass:0x4ebc61, water:0x187b8c, accent:0x9ad36b, sky:0xb8ebdc, crop:'Bamboo Shoots', cropEmoji:'🎋', tree:0x27824d, ground:0x8a744a, building:0x9a7047, reward:380},
+  {name:'Coral Island', biome:'Coral', grass:0x39cddd, water:0x075eaa, accent:0xff9d6e, sky:0x9eeaff, crop:'Coral Berries', cropEmoji:'🪸', tree:0x259d83, ground:0xe2a27e, building:0xef8e72, reward:400},
+  {name:'Cloud Valley', biome:'Cloud', grass:0xa7e2fa, water:0x4b9ad8, accent:0xf3f7ff, sky:0xdff6ff, crop:'Cloud Melons', cropEmoji:'☁️', tree:0x78b9a6, ground:0xc7d9e8, building:0x8eb8d7, reward:420},
+  {name:'Ancient Ruins', biome:'Ancient', grass:0xb88c55, water:0x176c99, accent:0xd8c17a, sky:0xd7c19c, tree:0x647c43, ground:0x8a6846, building:0x9b805d, reward:440},
+  {name:'Rainbow Plains', biome:'Rainbow', grass:0x72d99a, water:0x159fd2, accent:0xf4db54, sky:0xc9f5ff, tree:0x3a9e69, ground:0xa17a50, building:0xf08a65, reward:460},
+  {name:'Emerald Paradise', biome:'Emerald', grass:0x14c96b, water:0x0572b5, accent:0x8de94e, sky:0x9ff2d0, tree:0x087e48, ground:0x8c633c, building:0xf1c65b, reward:500}
+];

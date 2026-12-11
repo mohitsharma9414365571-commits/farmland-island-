@@ -1,35 +1,34 @@
-# Farm Island — Professional Starter v2
+# Farm Island — Android / Three.js
 
-A landscape-first 3D farming game built with Three.js, Vite and Capacitor.
+A landscape 3D island farming game built with Three.js, Vite and Capacitor 7.
 
-## Included
-- 20 biome-themed islands with distinct palettes, scenery and crop names
-- 3D character, joystick movement, camera follow and walk animation
-- Harvest, plant, coins, gems, upgrades, XP and level progression
-- Equipment shop with permanent upgrades
-- Per-world progress, unlocks, revisit support and local save
-- First-world and per-world tutorial
-- World completion rewards and themed loading screen
-- No AdMob SDK or advertising code included
-- GitHub Actions Android debug APK build
+## Current gameplay systems
+- 20 biome/world definitions with unlock progression and separate world crop-bed state.
+- Third-person farmer movement with touch joystick and keyboard controls.
+- Planting, harvesting, XP, levels, coins, gems and equipment upgrades.
+- Persistent crop inventory with sell-to-market flow.
+- Livestock purchase and island placement (chickens, cows, sheep).
+- Farm construction purchases (windmill, greenhouse and decoration unlocks).
+- Island goals, world map, tutorial, local save/load.
+- Procedural 3D environment dressing: textured ground, trees, flowers, fences, clouds, barn, crop rows and lighting/shadows.
 
 ## Run locally
 ```bash
-npm install
-npm run dev
+npm ci
+npm run dev -- --host 0.0.0.0
 ```
+Open the shown local URL. Use landscape orientation. On mobile, keep the Termux server running while previewing.
 
 ## Production build
 ```bash
+npm ci
 npm run build
 ```
 
 ## Android APK
-Push this project to GitHub. Open **Actions → Build Farm Island Android APK → Run workflow**.
-Download the `Farm-Island-debug-apk` artifact when the workflow completes.
+Push this repository to GitHub `main`. The GitHub Actions workflow builds a debug APK on every push and also supports manual dispatch. Download `Farm-Island-debug-apk` from the completed workflow's Artifacts section.
 
-## Add your game logo
-Place your supplied logo at `assets/logo.png`. The current loading screen intentionally uses a separate animated-style 🌱 mark rather than stretching the app icon as a loading image. A custom app launcher icon can be generated and added to the Android project after the first Capacitor build.
-
-## Important production note
-This is a complete playable foundation, not a finished commercial-grade asset pack. The 3D world is procedurally modelled using Three.js geometry and lighting. To reach true high-detail HD visuals like a published simulator, replace/add optimized original 3D models, PBR textures, animated character rigs, crop growth stages, sound effects and music. The game is configured for antialiasing, high-DPI rendering and soft shadows, but actual performance and visual quality depend on the Android device GPU.
+## Notes
+- Game progress is stored locally in browser/app storage on the device. It is not cloud-synced.
+- This build uses procedural Three.js models and materials. It improves the 3D scene without requiring external asset downloads. A truly photoreal commercial art direction still needs a separately licensed art pack, custom character/animal models, and device testing.
+- Debug APK is for testing/sideloading. A Play Store release requires a separately managed signing key and signed release build.
